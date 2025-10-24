@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CHRIST Placement Portal</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+
+    .header {
+      background-color: #007bff;
+      color: white;
+      padding: 15px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .header-title {
+      font-size: 1.5rem;
+    }
+
+    .container {
+      display: flex;
+    }
+
+    .sidebar {
+      width: 200px;
+      background: #eaeaea;
+      padding: 10px;
+      height: 100vh;
+    }
+
+    .sidebar div {
+      padding: 10px;
+      cursor: pointer;
+    }
+
+    .sidebar div.active {
+      background-color: #7d9ce0;
+    }
+
+    .main {
+      padding: 40px;
+      flex: 1;
+      position: relative;
+    }
+
+    .back-arrow {
+      position: absolute;
+      top: 0;
+      left: 0;
+      font-size: 24px;
+      cursor: pointer;
+      margin: 10px;
+    }
+
+    .card {
+      border: 1px solid #333;
+      padding: 20px;
+      width: 300px;
+      margin: 0 auto;
+      border-radius: 5px;
+    }
+
+    input[type="text"],
+    input[type="password"] {
+      width: 100%;
+      padding: 5px;
+      margin-bottom: 10px;
+    }
+
+    button {
+      padding: 10px 20px;
+      background-color: #7d9ce0;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .btn-red {
+      background-color: #d9534f;
+      color: white;
+    }
+
+    .btn-purple {
+      background-color: #b9aef5;
+    }
+
+    .details-box {
+      background-color: #888;
+      color: white;
+      padding: 10px;
+      margin-bottom: 5px;
+      border-radius: 5px;
+      display: flex;
+      flex-wrap: wrap;
+    }
+
+    .details-box label {
+      width: 30%;
+      font-weight: bold;
+      margin-bottom: 5px;
+    }
+
+    .details-box input {
+      width: 65%;
+      padding: 5px;
+      margin-bottom: 5px;
+      border: none;
+      border-radius: 3px;
+    }
+
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Header -->
+  <div class="header">
+    <div class="header-title">CHRIST Placement Portal</div>
+  </div>
+
+  <!-- Login page -->
+  <div id="login-page">
+    <div style="text-align: center; margin-top: 50px;">
+      <h2>Welcome To Faculty Portal,</h2>
+      <div class="card">
+        <label>Enter Username :</label>
+        <input type="text" id="loginId">
+        <label>Enter Password :</label>
+        <input type="password" id="password">
+        <br><br>
+        <button onclick="login()">LOGIN</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Home page -->
+  <div id="home-page" class="hidden">
+    <div class="container">
+      <div class="sidebar">
+        <div class="active" onclick="showSection('student')">Student Details</div>
+        <div onclick="alert('Announcements not implemented')">Announcements</div>
+      </div>
+      <div class="main">
+        <div class="back-arrow" onclick="goBackToLogin()">←</div>
+        <h2>Welcome To Student Portal,</h2>
+        <p>Please select an option below:</p>
+        <button class="btn-purple" onclick="showDetails(false)">VIEW YOUR DETAILS</button>
+        <br><br>
+        <button class="btn-red" onclick="showDetails(true)">EDIT YOUR DETAILS</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Details page -->
+  <div id="details-page" class="hidden">
+    <div class="container">
+      <div class="sidebar">
+        <div class="active">Student Details</div>
+        <div>Announcements</div>
+      </div>
+      <div class="main">
+        <div class="back-arrow" onclick="goBackToHome()">←</div>
+        <h3>YOUR DETAILS 📚</h3>
+
+        <div class="details-box">
+          <label>NAME:</label><input value="ABC" disabled>
+          <label>REG NO:</label><input value="123" disabled>
+          <label>CLASS:</label><input value="5BT" disabled>
+        </div>
+        <!-- other detail boxes unchanged -->
+      </div>
+    </div>
+  </div>
+
+  <script>
+    async function login() {
+      const uname = document.getElementById('loginId').value.trim();
+      const password = document.getElementById('password').value.trim();
+
+      if (!uname || !password) {
+        alert('Please enter login credentials');
+        return;
+      }
+
+      try {
+        const res = await fetch("http://localhost:5000/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ uname, password })
+        });
+
+        const data = await res.json();
+
+        if (data.success) {
+          // hide login page, show home page
+          window.location.href = "faculty_portal.html";
+        } else {
+          alert(data.message);
+        }
+      } catch (err) {
+        console.error(err);
+        alert("Server error. Please try again later.");
+      }
+    }
+
+    function showDetails(edit) {
+      document.getElementById('home-page').classList.add('hidden');
+      document.getElementById('details-page').classList.remove('hidden');
+      const inputs = document.querySelectorAll('#details-page input');
+      inputs.forEach(input => input.disabled = !edit);
+    }
+
+    function goBackToLogin() {
+      document.getElementById('home-page').classList.add('hidden');
+      document.getElementById('login-page').classList.remove('hidden');
+    }
+
+    function goBackToHome() {
+      document.getElementById('details-page').classList.add('hidden');
+      document.getElementById('home-page').classList.remove('hidden');
+    }
+
+    function showSection(section) {
+      alert(section + ' section clicked.');
+    }
+  </script>
+</body>
+
+</html>

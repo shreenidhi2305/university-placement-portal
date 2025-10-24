@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Company Details</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      background-color: #f9f9f9;
+    }
+
+    header {
+      background-color: #007bff;
+      color: white;
+      padding: 15px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .header-title {
+      font-size: 1.5rem;
+    }
+
+    .header-links a {
+      color: white;
+      text-decoration: none;
+      margin-left: 20px;
+      font-size: 0.95rem;
+    }
+
+    .header-links a:hover {
+      text-decoration: underline;
+    }
+
+    .container {
+      display: flex;
+      flex: 1;
+    }
+
+    .sidebar {
+      width: 200px;
+      background-color: #f4f4f4;
+      padding: 20px;
+      border-right: 1px solid #ccc;
+    }
+
+    .sidebar a {
+      display: block;
+      padding: 10px;
+      margin-bottom: 5px;
+      color: #333;
+      text-decoration: none;
+      border-radius: 4px;
+    }
+
+    .sidebar a:hover {
+      background-color: #ddd;
+    }
+
+    .main-content {
+      flex: 1;
+      padding: 20px;
+      overflow-y: auto;
+    }
+
+    .main-content h2 {
+      margin-bottom: 15px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    th,
+    td {
+      padding: 12px;
+      text-align: left;
+      border-bottom: 1px solid #ddd;
+    }
+
+    th {
+      background-color: #007bff;
+      color: white;
+    }
+
+    tbody {
+      overflow-y: auto;
+    }
+
+    .actions {
+      white-space: nowrap;
+    }
+
+    .actions button {
+      margin-right: 8px;
+      padding: 6px 10px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+
+    .edit-btn {
+      background-color: #ffc107;
+      color: white;
+    }
+
+    .edit-btn:hover {
+      background-color: #e0a800;
+    }
+
+    .delete-btn {
+      background-color: #dc3545;
+      color: white;
+    }
+
+    .delete-btn:hover {
+      background-color: #c82333;
+    }
+
+    input[type="text"],
+    input[type="number"] {
+      width: 100%;
+      padding: 5px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      margin-bottom: 10px;
+    }
+
+    #addCompanyForm {
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      margin-top: 20px;
+    }
+
+    .form-row {
+      display: flex;
+      gap: 20px;
+      margin-bottom: 15px;
+    }
+
+    .form-field {
+      flex: 1;
+    }
+
+    .form-field label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: bold;
+    }
+
+    .form-field input {
+      width: 100%;
+      padding: 8px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+
+    #addCompanyForm button {
+      background-color: #28a745;
+      color: white;
+      padding: 10px 15px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
+    #addCompanyForm button:hover {
+      background-color: #218838;
+    }
+
+    @media (max-width: 768px) {
+
+      table,
+      thead,
+      tbody,
+      th,
+      td,
+      tr {
+        display: block;
+      }
+
+      tr {
+        margin-bottom: 15px;
+      }
+
+      th,
+      td {
+        padding: 10px;
+        text-align: right;
+        position: relative;
+      }
+
+      th::before,
+      td::before {
+        position: absolute;
+        left: 10px;
+        text-align: left;
+        font-weight: bold;
+      }
+
+      th::before {
+        content: attr(data-label);
+      }
+
+      td::before {
+        content: attr(data-label);
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="header-title">CHRIST Placement Portal</div>
+    <div class="header-links">
+    </div>
+  </header>
+
+  <div class="container">
+    <nav class="sidebar">
+      <a href="faculty_portal.html">Dashboard</a>
+      <a href="stud_details.html">Student Details</a>
+      <a href="#">Companies</a>
+      <a href="elig_matching.html">Eligibility Matching</a>
+      <a href="schedule.html">Schedule Session</a>
+      <a href="notif.html">Send Notifications</a>
+    </nav>
+
+    <main class="main-content">
+      <h2>🏢 Company Records</h2>
+
+      <div class="search-bar" style="margin-bottom: 15px;">
+        <input type="text" id="searchInput" placeholder="Search by company name">
+        <button onclick="searchCompany()">Search</button>
+        <button onclick="fetchCompanies()">Reset</button>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Company Name</th>
+            <th>POC Name</th>
+            <th>POC Phone</th>
+            <th>POC Email</th>
+            <th>Min. CGPA</th>
+            <th>Avg. Package (LPA)</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="companyTable">
+        </tbody>
+      </table>
+
+      <div id="addCompanyForm">
+        <h3>Add a New Company</h3>
+        <form id="newCompanyForm">
+          <div class="form-row">
+            <div class="form-field">
+              <label for="companyName">Company Name</label>
+              <input type="text" id="companyName" required>
+            </div>
+            <div class="form-field">
+              <label for="pocName">POC Name</label>
+              <input type="text" id="pocName" required>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-field">
+              <label for="pocPhone">POC Phone</label>
+              <input type="text" id="pocPhone" required>
+            </div>
+            <div class="form-field">
+              <label for="pocEmail">POC Email</label>
+              <input type="text" id="pocEmail" required>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-field">
+              <label for="minCgpa">Min. CGPA</label>
+              <input type="number" id="minCgpa" step="0.1" required>
+            </div>
+            <div class="form-field">
+              <label for="avgPackageLpa">Avg. Package (LPA)</label>
+              <input type="number" id="avgPackageLpa" step="0.1" required>
+            </div>
+          </div>
+          <button type="submit">Add Company</button>
+        </form>
+      </div>
+
+      <script>
+        const API_URL = "http://localhost:5000/companies"; // your backend route
+
+        async function fetchCompanies() {
+          try {
+            const res = await fetch(API_URL);
+            const companies = await res.json();
+            renderTable(companies);
+          } catch (err) {
+            console.error("Error fetching companies:", err);
+          }
+        }
+
+        function renderTable(companies) {
+          const tbody = document.getElementById("companyTable");
+          tbody.innerHTML = ""; // clear old rows
+
+          companies.forEach(company => {
+            const row = document.createElement("tr");
+            row.dataset.id = company._id; // store the ID for edit/delete
+
+            row.innerHTML = `
+                            <td>${company.companyName}</td>
+                            <td>${company.pocName}</td>
+                            <td>${company.pocPhone}</td>
+                            <td>${company.pocEmail}</td>
+                            <td>${company.minCgpa}</td>
+                            <td>${company.avgPackageLpa}</td>
+                            <td class="actions">
+                                <button class="edit-btn" onclick="editCompany(this)">✏️ Edit</button>
+                                <button class="delete-btn" onclick="deleteCompany(this)">❌ Delete</button>
+                            </td>
+                        `;
+            tbody.appendChild(row);
+          });
+        }
+
+        async function deleteCompany(button) {
+          const row = button.closest("tr");
+          const id = row.dataset.id;
+
+          if (confirm("Are you sure you want to delete this company?")) {
+            try {
+              await fetch(`${API_URL}/${id}`, {
+                method: "DELETE"
+              });
+              row.remove();
+            } catch (err) {
+              console.error("Error deleting company:", err);
+            }
+          }
+        }
+
+        function editCompany(button) {
+          const row = button.closest("tr");
+          const cells = row.querySelectorAll("td:not(.actions)");
+
+          if (button.textContent.includes("Save")) {
+            const data = {
+              companyName: cells[0].querySelector("input").value,
+              pocPhone: cells[1].querySelector("input").value,
+              minCgpa: cells[2].querySelector("input").value,
+              avgPackageLpa: cells[3].querySelector("input").value
+            };
+
+            const id = row.dataset.id;
+            fetch(`${API_URL}/${id}`, {
+              method: "PUT",
+              headers: {
+                "Content-Type": "application/json"
+              },
+              body: JSON.stringify(data)
+            })
+              .then(() => {
+                cells.forEach((cell, i) => cell.innerText = Object.values(data)[i]);
+                button.textContent = "✏️ Edit";
+              })
+              .catch(err => console.error("Error updating company:", err));
+          } else {
+            cells.forEach(cell => {
+              cell.innerHTML = `<input type="text" value="${cell.innerText}">`;
+            });
+            button.textContent = "💾 Save";
+          }
+        }
+
+        function searchCompany() {
+          const query = document.getElementById("searchInput").value.toLowerCase();
+          const rows = document.querySelectorAll("#companyTable tr");
+          rows.forEach(row => {
+            const name = row.cells[0].innerText.toLowerCase();
+            row.style.display = name.includes(query) ? "" : "none";
+          });
+        }
+
+        async function addNewCompany(event) {
+          event.preventDefault(); // Prevent default form submission
+
+          const newCompanyData = {
+            companyName: document.getElementById("companyName").value,
+            pocPhone: document.getElementById("pocPhone").value,
+            minCgpa: parseFloat(document.getElementById("minCgpa").value),
+            avgPackageLpa: parseFloat(document.getElementById("avgPackageLpa").value),
+          };
+
+          try {
+            const response = await fetch(API_URL, {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+              },
+              body: JSON.stringify(newCompanyData),
+            });
+
+            if (response.ok) {
+              // Clear the form
+              document.getElementById("newCompanyForm").reset();
+              // Reload the table to show the new company
+              fetchCompanies();
+            } else {
+              console.error("Failed to add new company.");
+            }
+          } catch (err) {
+            console.error("Error adding new company:", err);
+          }
+        }
+
+        // Add event listener to the form
+        document.getElementById("newCompanyForm").addEventListener("submit", addNewCompany);
+
+        // Initial fetch
+        fetchCompanies();
+      </script>
+</body>
+
+</html>

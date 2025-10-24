@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Candidate Profile</title>
+  <link rel="stylesheet" href="profile.css" />
+  <style>
+    /* Header style */
+    header {
+      background-color: #007bff;
+      color: white;
+      padding: 15px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .header-title {
+      font-size: 1.5rem;
+    }
+
+    .action-buttons {
+      display: flex;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .reject, .select {
+      padding: 8px 16px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      color: white;
+      font-weight: bold;
+    }
+
+    .reject {
+      background-color: #dc3545; /* red */
+    }
+
+    .select {
+      background-color: #28a745; /* green */
+    }
+
+    .reject:hover,
+    .select:hover {
+      opacity: 0.9;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ✅ Header -->
+  <header>
+    <div class="header-title">CHRIST Placement Portal</div>
+  </header>
+
+  <div class="back-btn" style="margin: 15px 20px;">
+    <button class="arrow" type="button" onclick="location.href='company_portal.html'"><span>&larr;</span></button> back to candidates
+  </div>
+
+  <div class="profile-container">
+    <div class="sidebar">
+      <div class="profile-pic"></div>
+      <h2>Abhishek Anil</h2>
+      <hr />
+      <div class="info-section">
+        <h3>Personal Info</h3>
+        <p><strong>Gender</strong><br />Male</p>
+        <p><strong>DOB</strong><br />24–05–1894</p>
+        <p><strong>Mail</strong><br />nothing@nothing.com</p>
+        <p><strong>Phone</strong><br />9999999999</p>
+        <div class="action-buttons">
+          <button type="button" class="reject">Reject</button>
+          <button type="button" class="select">Select</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="main-content">
+      <section>
+        <h2>Overview</h2>
+        <p class="light-text">
+          A resume overview, also known as a resume summary or profile, is a concise introductory paragraph at the top of your resume that highlights your most relevant skills, experience, and achievements...
+        </p>
+      </section>
+
+      <hr />
+
+      <section>
+        <h2>Experience</h2>
+        <div class="experience-block">
+          <img src="nothing_logo.png" alt="Nothing Inc." class="company-logo" />
+          <div>
+            <strong>Nothing Inc.</strong><br />
+            <span class="position">IT Engineer</span> <span class="year">2020–2021</span>
+            <p class="light-text">Responsibilities and Accomplishments</p>
+            <ul>
+              <li>Describe your key duties and achievements using action verbs and, where possible, quantify your results with numbers, percentages, or dollar amounts.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <hr />
+
+      <section>
+        <h2>Education</h2>
+        <div>
+          <strong>Christ Junior College</strong><br />
+          <span class="position">PCMB</span> <span class="year">2020–2025</span>
+          <p class="light-text">Responsibilities and Accomplishments</p>
+          <ul>
+            <li>Describe your key duties and achievements using action verbs and, where possible, quantify your results with numbers, percentages, or dollar amounts.</li>
+          </ul>
+        </div>
+      </section>
+    </div>
+  </div>
+</body>
+</html>

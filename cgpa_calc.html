@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CGPA Calculator</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    /* Header */
+    header {
+      background-color: #007bff;
+      color: white;
+      padding: 15px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .header-title {
+      font-size: 1.5rem;
+
+    }
+
+    .header-links a {
+      color: white;
+      text-decoration: none;
+      margin-left: 20px;
+      font-size: 0.95rem;
+    }
+
+    .header-links a:hover {
+      text-decoration: underline;
+    }
+
+    /* Layout */
+    .layout {
+      display: flex;
+      flex: 1;
+      overflow: hidden;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 220px;
+      background-color: #f6f6f6;
+      padding: 20px 10px;
+      border-right: 1px solid #ccc;
+    }
+
+    .sidebar h3 {
+      text-align: center;
+      margin-bottom: 20px;
+      font-size: 1.2rem;
+    }
+
+    .sidebar .nav-item {
+      padding: 10px;
+      margin-bottom: 8px;
+      color: #333;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .sidebar .nav-item:hover {
+      background-color: #ddd;
+    }
+
+
+
+    /* Main content */
+    .main {
+      flex: 1;
+      padding: 30px;
+      background-color: #f4f7fb;
+      overflow-y: auto;
+    }
+
+    .main h2 {
+      color: #007bff;
+      margin-bottom: 25px;
+      text-align: center;
+    }
+
+    .gpa-input {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 15px;
+      background: #fff;
+      padding: 10px 15px;
+      border-radius: 8px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+    }
+
+    .gpa-input label {
+      flex: 1;
+      font-weight: bold;
+    }
+
+    .gpa-input input {
+      flex: 1;
+      padding: 8px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      margin-left: 10px;
+    }
+
+    .calc-btn {
+      width: 100%;
+      padding: 12px;
+      background-color: #007bff;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 1rem;
+      cursor: pointer;
+      margin-top: 20px;
+    }
+
+    .calc-btn:hover {
+      background-color: #0056b3;
+    }
+
+    .result {
+      margin-top: 25px;
+      text-align: center;
+      font-size: 1.2rem;
+      font-weight: bold;
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="header-title">CHRIST Placement Portal</div>
+    <div class="header-links">
+      <a href="stud_profile.html">👤 My Profile</a>
+    </div>
+  </header>
+
+  <!-- Layout -->
+  <div class="layout">
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <h3>📁 Menu</h3>
+      <div class="nav-item active"><a href="student page.html">Drives</a></div>
+      <div class="nav-item"><a href="cgpa_calc.html">Calculate CGPA</a></div>
+      <div class="nav-item"><a href="stud_profile.html">My Profile</a></div>
+      <div class="nav-item"><a href="student_portal.html">Logout</a></div>
+    </div>
+
+    <!-- Main -->
+    <div class="main">
+      <h2>CGPA Calculator</h2>
+
+      <div class="gpa-input">
+        <label for="sem1">Semester 1 GPA:</label>
+        <input type="number" id="sem1" min="0" max="10" step="0.01" placeholder="e.g. 8.5" />
+      </div>
+      <div class="gpa-input">
+        <label for="sem2">Semester 2 GPA:</label>
+        <input type="number" id="sem2" min="0" max="10" step="0.01" placeholder="e.g. 8.2" />
+      </div>
+      <div class="gpa-input">
+        <label for="sem3">Semester 3 GPA:</label>
+        <input type="number" id="sem3" min="0" max="10" step="0.01" />
+      </div>
+      <div class="gpa-input">
+        <label for="sem4">Semester 4 GPA:</label>
+        <input type="number" id="sem4" min="0" max="10" step="0.01" />
+      </div>
+      <div class="gpa-input">
+        <label for="sem5">Semester 5 GPA:</label>
+        <input type="number" id="sem5" min="0" max="10" step="0.01" />
+      </div>
+      <div class="gpa-input">
+        <label for="sem6">Semester 6 GPA:</label>
+        <input type="number" id="sem6" min="0" max="10" step="0.01" />
+      </div>
+      <div class="gpa-input">
+        <label for="sem7">Semester 7 GPA:</label>
+        <input type="number" id="sem7" min="0" max="10" step="0.01" />
+      </div>
+      <div class="gpa-input">
+        <label for="sem8">Semester 8 GPA:</label>
+        <input type="number" id="sem8" min="0" max="10" step="0.01" />
+      </div>
+
+      <button class="calc-btn" onclick="calculateCGPA()">📊 Calculate CGPA</button>
+
+      <div class="result" id="cgpaResult">
+        <!-- Result will appear here -->
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function calculateCGPA() {
+      let total = 0;
+      let count = 0;
+      for (let i = 1; i <= 8; i++) {
+        const val = parseFloat(document.getElementById(`sem${i}`).value);
+        if (!isNaN(val)) {
+          total += val;
+          count++;
+        }
+      }
+      const result = count > 0 ? (total / count).toFixed(2) : "N/A";
+      document.getElementById("cgpaResult").innerText = result === "N/A" 
+        ? "Please enter at least one GPA value." 
+        : `✅ Your CGPA is: ${result}`;
+    }
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Placement Drives</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    /* Header */
+    header {
+      background-color: #007bff;
+      color: white;
+      padding: 15px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .header-title {
+      font-size: 1.5rem;
+    }
+
+    .header-links {
+      font-size: 0.95rem;
+    }
+
+    .header-links a {
+      color: white;
+      text-decoration: none;
+      margin-left: 20px;
+    }
+
+    .header-links a:hover {
+      text-decoration: underline;
+    }
+
+    /* Layout container */
+    .layout {
+      display: flex;
+      flex: 1;
+      overflow: hidden;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 220px;
+      background-color: #f6f6f6;
+      padding: 20px 10px;
+      border-right: 1px solid #ccc;
+    }
+
+    .sidebar h3 {
+      text-align: center;
+      margin-bottom: 20px;
+      font-size: 1.2rem;
+    }
+
+    .sidebar .nav-item {
+      padding: 10px;
+      margin-bottom: 8px;
+      color: #333;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .sidebar .nav-item:hover {
+      background-color: #ddd;
+    }
+
+    /* Main content */
+    .main {
+      flex: 1;
+      padding: 20px;
+      overflow-y: auto;
+    }
+
+    .tabs {
+      display: flex;
+      margin-bottom: 20px;
+    }
+
+    .tab {
+      padding: 10px 20px;
+      border-bottom: 3px solid transparent;
+      cursor: pointer;
+      margin-right: 15px;
+      color: #007bff;
+    }
+
+    .tab.active {
+      border-bottom: 3px solid #007bff;
+      font-weight: bold;
+    }
+
+    .drive-card {
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      padding: 15px;
+      margin-bottom: 15px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: #fff;
+    }
+
+    .drive-info {
+      flex: 1;
+    }
+
+    .drive-info h4 {
+      margin-bottom: 5px;
+      color: #007bff;
+    }
+
+    .drive-info p {
+      margin: 3px 0;
+      font-size: 0.9rem;
+    }
+
+    .view-btn {
+      padding: 8px 16px;
+      background-color: #007bff;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    /* Quick Links panel */
+    .quick-links {
+      width: 280px;
+      background-color: #f9fbff;
+      border-left: 1px solid #ccc;
+      padding: 20px;
+      overflow-y: auto;
+    }
+
+    .quick-links h4 {
+      margin-bottom: 15px;
+      color: #007bff;
+    }
+
+    .quick-links ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .quick-links li {
+      margin-bottom: 12px;
+    }
+
+    .quick-links a {
+      text-decoration: none;
+      color: #333;
+      font-size: 0.95rem;
+      display: block;
+      padding: 8px 12px;
+      border-radius: 5px;
+      background: #fff;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+      transition: background 0.2s;
+    }
+
+    .quick-links a:hover {
+      background-color: #e6f0ff;
+      color: #007bff;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="header-title">CHRIST Placement Portal</div>
+    <div class="header-links">
+      <a href="stud_profile.html">👤 My Profile</a>
+    </div>
+  </header>
+
+  <!-- Layout Container -->
+  <div class="layout">
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <h3>📁 Menu</h3>
+      <div class="nav-item active"><a href="student page.html">Drives</a></div>
+      <div class="nav-item"><a href="cgpa_calc.html">Calculate CGPA</a></div>
+      <div class="nav-item"><a href="stud_profile.html">My Profile</a></div>
+      <div class="nav-item"><a href="student_portal.html">Logout</a></div>
+    </div>
+
+    <!-- Main -->
+    <div class="main">
+      <div class="tabs">
+        <div class="tab active" onclick="showTab('current', event)">CURRENT</div>
+        <div class="tab" onclick="showTab('finished', event)">FINISHED</div>
+        <div class="tab" onclick="showTab('upcoming', event)">UPCOMING</div>
+      </div>
+
+      <div id="drive-list">
+        <div id="current" class="tab-content"></div>
+        <div id="finished" class="tab-content" style="display:none;"></div>
+        <div id="upcoming" class="tab-content" style="display:none;"></div>
+      </div>
+    </div>
+
+    <!-- Quick Links Panel -->
+    <div class="quick-links">
+      <h4>🔗 Quick Links</h4>
+      <ul>
+        <li><a href="stud_profile.html">Update Your Profile</a></li>
+        <li><a href="resume_tips.html" target="_blank">Resume Building Tips</a></li>
+        <li><a href="aptitude_prep.html" target="_blank">Aptitude Prep Material</a></li>
+        <li><a href="interview_questions.html" target="_blank">Common Interview Qs</a></li>
+        <li><a href="placement_guidelines.html" target="_blank">Placement Guidelines</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <script>
+    async function loadSessions() {
+      try {
+        const res = await fetch("http://localhost:5000/sessions");
+        const sessions = await res.json();
+        const today = new Date();
+
+        ['current', 'finished', 'upcoming'].forEach(id => {
+          document.getElementById(id).innerHTML = '';
+        });
+
+        sessions.forEach(s => {
+          const date = new Date(s.start || s.driveDate);
+          const div = document.createElement('div');
+          div.className = 'drive-card';
+          div.innerHTML = `
+                <div class="drive-info">
+                    <h4>${s.title}</h4>
+                    <p><strong>Drive Date:</strong> ${date.toDateString()}</p>
+                </div>
+            `;
+
+          if (date.toDateString() === today.toDateString()) {
+            document.getElementById('current').appendChild(div);
+          } else if (date > today) {
+            document.getElementById('upcoming').appendChild(div);
+          } else {
+            document.getElementById('finished').appendChild(div);
+          }
+        });
+      } catch (err) {
+        console.error("Failed to load sessions", err);
+      }
+    }
+
+    function showTab(tabName, event) {
+      document.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
+      event.target.classList.add('active');
+      document.querySelectorAll('.tab-content').forEach(c => c.style.display = 'none');
+      document.getElementById(tabName).style.display = 'block';
+    }
+
+    loadSessions();
+    console.log(localStorage.getItem("registrationNo"));
+  </script>
+</body>
+
+</html>

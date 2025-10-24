@@ -1,0 +1,163 @@
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background-color: #f5f5f5;
+  margin: 0;
+  padding: 20px;
+  color: #333;
+}
+
+.back-btn {
+  font-size: 18px;
+  margin-bottom: 20px;
+  padding: 10px 20px;
+  background: #fff;
+  border-radius: 10px;
+  display: inline-block;
+  
+}
+
+.arrow {
+  font-size: 22px;
+  font-weight: bold;
+  border-radius: 30px;
+  background: #fff;
+  box-shadow: 0 1px 3px rgb(255, 255, 255);
+  width: 50px;
+  height: 50px;
+
+}
+
+.profile-container {
+  display: flex;
+  gap: 20px;
+}
+
+.sidebar {
+  flex: 0.5;
+  background-color: white;
+  padding: 20px;
+  border-radius: 15px;
+  text-align: center;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+
+
+}
+.action-buttons {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.reject, .select {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  color: white;
+  font-weight: bold;
+}
+
+.reject {
+  background-color: #dc3545; /* red */
+}
+
+.select {
+  background-color: #28a745; /* green */
+}
+
+.reject:hover,
+.select:hover {
+  opacity: 0.9;
+}
+
+.profile-pic {
+  width: 120px;
+  height: 120px;
+  background-color: #dcdcdc;
+  border-radius: 50%;
+  margin: 0 auto 15px auto;
+}
+
+.sidebar h2 {
+  margin: 10px 0;
+}
+
+.sidebar hr {
+  margin: 20px 0;
+}
+
+.info-section p {
+  text-align: left;
+  margin: 10px 0;
+  font-size: 15px;
+}
+
+.main-content {
+  flex: 2;
+  background-color: #eaeaea;
+  padding: 25px;
+  border-radius: 15px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.main-content section {
+  margin-bottom: 30px;
+}
+
+.main-content h2 {
+  margin-top: 0;
+}
+
+.light-text {
+  color: #666;
+  font-size: 14px;
+}
+
+.experience-block {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+}
+
+.company-logo {
+  width: 50px;
+  height: 50px;
+  object-fit: contain;
+}
+
+.position {
+  display: inline-block;
+  font-weight: 500;
+  margin-top: 5px;
+}
+
+.year {
+  float: right;
+  font-size: 14px;
+  color: #444;
+  margin-left: 10px;
+}
+
+.reject{
+  border-radius: 10px;
+  background-color: #FF0000;
+  height:40px;
+  width:80px;
+  margin-top: 20px;
+  margin-right: 85px;
+  font-family: 'Segoe UI', sans-serif;
+  font-weight: 500;
+  border-width: 0;
+
+}
+
+.select{
+  border-radius: 10px;
+  background-color: #00E82A;
+  height:40px;
+  width:80px;
+  margin-top: 20px;
+  font-family: 'Segoe UI', sans-serif;
+  font-weight: 500;
+  border-width: 0;
+}

@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Eligibility Matching</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #f9f9f9;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      background-color: #007bff;
+      color: white;
+      padding: 15px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .header-title {
+      font-size: 1.5rem;
+    }
+
+    .header-links a {
+      color: white;
+      text-decoration: none;
+      margin-left: 20px;
+      font-size: 0.95rem;
+    }
+
+    .container {
+      display: flex;
+      flex: 1;
+    }
+
+    .sidebar {
+      width: 200px;
+      background-color: #f4f4f4;
+      padding: 20px;
+      border-right: 1px solid #ccc;
+    }
+
+    .sidebar a {
+      display: block;
+      padding: 10px;
+      margin-bottom: 5px;
+      color: #333;
+      text-decoration: none;
+      border-radius: 4px;
+    }
+
+    .sidebar a:hover {
+      background-color: #ddd;
+    }
+
+    .main-content {
+      flex: 1;
+      padding: 20px;
+    }
+
+    h2 {
+      margin-bottom: 15px;
+    }
+
+    .filters {
+      margin-bottom: 20px;
+    }
+
+    .filters label {
+      font-weight: bold;
+      margin-right: 10px;
+    }
+
+    .filters input {
+      padding: 5px;
+      margin-right: 20px;
+      width: 100px;
+    }
+
+    /* Table Styles */
+    .table-wrapper {
+      overflow-x: auto;
+      overflow-y: auto;
+      max-height: 100vh;
+      max-width: 156vh;
+      border: 1px solid #ccc;
+      background: white;
+    }
+
+    table {
+      border-collapse: collapse;
+      width: 100%;
+    }
+
+    th,
+    td {
+      padding: 12px;
+      text-align: left;
+      border-bottom: 1px solid #ddd;
+      white-space: nowrap;
+    }
+
+    th {
+      background-color: #007bff;
+      color: white;
+      position: sticky;
+      top: 0;
+      z-index: 1;
+    }
+
+    .actions button {
+      margin-right: 8px;
+      padding: 6px 10px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+
+    .email-tools {
+      margin-bottom: 20px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="header-title">CHRIST Placement Portal</div>
+    <div class="header-links"></div>
+  </header>
+
+  <div class="container">
+    <nav class="sidebar">
+      <a href="faculty_portal.html">Dashboard</a>
+      <a href="stud_details.html">Student Details</a>
+      <a href="comp_details.html">Companies</a>
+      <a href="#">Eligibility Matching</a>
+      <a href="schedule.html">Schedule Session</a>
+      <a href="notif.html">Send Notifications</a>
+    </nav>
+
+    <main class="main-content">
+      <h2>Eligibility Matching:</h2>
+
+      <div class="filters">
+        <label for="minCGPA">Minimum CGPA:</label>
+        <input type="number" id="minCGPA" step="0.1" placeholder="eg: 7.0">
+        <label for="maxBacklogs">Backlogs:</label>
+        <input type="number" id="maxBacklogs" placeholder="eg: 0">
+        <label for="courseFilter">Course:</label>
+        <select id="courseFilter">
+          <option value="">All Courses</option>
+          <option value="CS Core">CS Core</option>
+          <option value="CS AIML">CS AIML</option>
+          <option value="CS DS">CS DS</option>
+          <option value="CS IoT">CS IoT</option>
+          <option value="Mech">Mech</option>
+          <option value="ECE">ECE</option>
+          <option value="EEE">EEE</option>
+          <option value="ELCS">ELCS</option>
+          <option value="Civil">Civil</option>
+        </select>
+        <button onclick="filterStudents()">Apply</button>
+      </div>
+
+      <!-- New section for copying emails -->
+      <div class="email-tools">
+        <button onclick="copyEmails()">📋 Copy Emails of Filtered Students</button>
+      </div>
+
+      <div class="table-wrapper">
+        <table id="studentTableWrapper">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Phone</th>
+              <th>Registration No</th>
+              <th>DOB</th>
+              <th>Course</th>
+              <th>Semester</th>
+              <th>Address</th>
+              <th>State</th>
+              <th>CGPA</th>
+              <th>Backlogs</th>
+              <th>Certifications</th>
+              <th>Projects</th>
+              <th>Internships</th>
+              <th>Research Papers</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="studentTable"></tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    function filterStudents() {
+      const minCGPA = parseFloat(document.getElementById("minCGPA").value);
+      const maxBacklogs = parseInt(document.getElementById("maxBacklogs").value);
+      const selectedCourse = document.getElementById("courseFilter").value; // Get the selected course
+
+      const rows = document.querySelectorAll("#studentTable tr");
+
+      rows.forEach(row => {
+        const cgpa = parseFloat(row.cells[9].innerText);
+        const backlogs = parseInt(row.cells[10].innerText);
+        const course = row.cells[5].innerText.trim(); // Get the course from the table cell (index 5)
+
+        const meetsCGPA = isNaN(minCGPA) || cgpa >= minCGPA;
+        const meetsBacklogs = isNaN(maxBacklogs) || backlogs <= maxBacklogs;
+        // Check if the student's course matches the selected course, or if "All Courses" is selected
+        const meetsCourse = selectedCourse === "" || course === selectedCourse;
+
+        // Combine all filter conditions
+        row.style.display = meetsCGPA && meetsBacklogs && meetsCourse ? "" : "none";
+      });
+    }
+
+    // Your other functions (loadStudents, copyEmails, etc.) remain the same
+    async function loadStudents() {
+      const res = await fetch("http://localhost:5000/students");
+      const students = await res.json();
+      const table = document.getElementById("studentTable");
+      table.innerHTML = "";
+
+      students.forEach(student => {
+        const row = document.createElement("tr");
+        row.innerHTML = `
+              <td>${student.name || ""}</td>
+              <td>${student.email || ""}</td>
+              <td>${student.phone || ""}</td>
+              <td>${student.registrationNo || ""}</td>
+              <td>${student.dob || ""}</td>
+              <td>${student.course || ""}</td>
+              <td>${student.semester || ""}</td>
+              <td>${student.address || ""}</td>
+              <td>${student.state || ""}</td>
+              <td>${student.cgpa || ""}</td>
+              <td>${student.activeBacklogs || ""}</td>
+              <td>${student.certifications || ""}</td>
+              <td>${student.projects || ""}</td>
+              <td>${student.internships || ""}</td>
+              <td>${student.researchPapers || ""}</td>
+              <td>
+                ${student.photoFileId
+            ? `<button class="action-btn view-btn" onclick="viewPhoto('${student._id}')">🖼 View</button>`
+            : "No Photo"}
+                ${student.resumeFileId
+            ? `<button class="action-btn download-btn" onclick="downloadResume('${student._id}')">📄 Download</button>`
+            : "No Resume"}
+              </td>`;
+        table.appendChild(row);
+      });
+    }
+
+    // Function to handle viewing a photo
+    function viewPhoto(id) {
+      window.open(`http://localhost:5000/students/${id}/photo`, '_blank');
+    }
+
+    // Function to handle downloading a resume
+    function downloadResume(id) {
+      window.location.href = `http://localhost:5000/students/${id}/resume`;
+    }
+
+    // New function for copying filtered emails
+    function copyEmails() {
+      const rows = document.querySelectorAll("#studentTable tr");
+      const emails = [];
+
+      rows.forEach(row => {
+        if (row.style.display !== "none") {
+          const email = row.cells[1].innerText.trim(); // 2nd column = Email
+          if (email) emails.push(email);
+        }
+      });
+
+      if (emails.length === 0) {
+        alert("No students match the filter.");
+        return;
+      }
+
+      const emailList = emails.join(", ");
+      navigator.clipboard.writeText(emailList).then(() => {
+        alert("Copied " + emails.length + " emails to clipboard!");
+      }).catch(err => {
+        console.error("Clipboard copy failed:", err);
+      });
+    }
+
+    loadStudents();
+  </script>
+
+</body>
+
+</html>
